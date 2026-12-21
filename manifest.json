@@ -1,7 +1,7 @@
 {
-  "id": "web3coverage-crypto",
+  "id": "web-three-coverage-crypto",
   "name": "web3coverage crypto",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.4.0",
   "description": "Show crypto prices, news and token unlocks from web3coverage in your notes, and insert a market brief.",
   "author": "web3coverage",

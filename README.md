@@ -41,7 +41,7 @@ The data is read-only and comes from the public web3coverage endpoint `https://w
 
 ## Install manually
 
-Copy `main.js`, `manifest.json` and `styles.css` to `.obsidian/plugins/web3coverage-crypto/` in your vault.
+Copy `main.js`, `manifest.json` and `styles.css` to `.obsidian/plugins/web-three-coverage-crypto/` in your vault.
 
 ## Contact
 

@@ -1,6 +1,6 @@
 {
   "name": "web3coverage-crypto",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Crypto prices, news and token unlocks from web3coverage in your notes.",
   "main": "main.js",
   "scripts": {
