@@ -1,0 +1,45 @@
+.web3coverage-block {
+  margin: 0.5em 0;
+}
+
+.web3coverage-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.web3coverage-table th,
+.web3coverage-table td {
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.web3coverage-num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.web3coverage-up {
+  color: var(--color-green);
+}
+
+.web3coverage-down {
+  color: var(--color-red);
+}
+
+.web3coverage-muted,
+.web3coverage-footer {
+  color: var(--text-muted);
+  font-size: var(--font-smaller);
+}
+
+.web3coverage-footer {
+  margin-top: 4px;
+}
+
+.web3coverage-error {
+  color: var(--text-error);
+}
+
+.web3coverage-news li {
+  margin-bottom: 4px;
+}
