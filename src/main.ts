@@ -71,7 +71,7 @@ export default class Web3coverageCryptoPlugin extends Plugin {
         tr.createEl("td", { text: usd(c.price_usd), cls: "web3coverage-num" });
         tr.createEl("td", {
           text: pct(c.change_24h_pct),
-          cls: `web3coverage-num ${c.change_24h_pct >= 0 ? "web3coverage-up" : "web3coverage-down"}`,
+          cls: `web3coverage-num${c.change_24h_pct == null ? "" : c.change_24h_pct >= 0 ? " web3coverage-up" : " web3coverage-down"}`,
         });
         tr.createEl("td", { text: usd(c.market_cap_usd), cls: "web3coverage-num" });
       });
@@ -89,7 +89,7 @@ export default class Web3coverageCryptoPlugin extends Plugin {
     try {
       const opts = parseOptions(source);
       const lang = opts.lang === "ru" ? "ru" : "en";
-      const data = await callTool<{ items: NewsItem[] }>("get_crypto_news", { limit: clampInt(opts.limit, 10, 1, 50), lang });
+      const data = await callTool<{ items: NewsItem[] }>("get_crypto_news", { limit: clampInt(opts.limit, 10, 1, 30), lang });
       box.empty();
       const list = box.createEl("ul", { cls: "web3coverage-news" });
       data.items.forEach((n) => {
@@ -108,23 +108,23 @@ export default class Web3coverageCryptoPlugin extends Plugin {
     try {
       const opts = parseOptions(source);
       const data = await callTool<{ unlocks: Unlock[]; page: string; window_days: number }>("get_token_unlocks", {
-        days: clampInt(opts.days, 30, 1, 90),
+        days: clampInt(opts.days, 30, 1, 60),
         limit: clampInt(opts.limit, 10, 1, 50),
       });
       box.empty();
       const table = box.createEl("table", { cls: "web3coverage-table" });
       const head = table.createEl("thead").createEl("tr");
-      for (const h of ["Token", "Date", "Value", "Supply"]) head.createEl("th", { text: h });
+      for (const h of ["Token", "Date (UTC)", "Value", "Supply"]) head.createEl("th", { text: h });
       const body = table.createEl("tbody");
       data.unlocks
         .slice()
         .sort((a, b) => a.date_utc.localeCompare(b.date_utc))
         .forEach((u) => {
           const tr = body.createEl("tr");
-          tr.createEl("td", { text: u.symbol, title: u.token });
-          tr.createEl("td", { text: new Date(u.date_utc).toLocaleDateString() });
+          tr.createEl("td", { text: u.symbol || u.token, title: u.token });
+          tr.createEl("td", { text: new Date(u.date_utc).toLocaleDateString(undefined, { timeZone: "UTC" }) });
           tr.createEl("td", { text: usd(u.value_usd), cls: "web3coverage-num" });
-          tr.createEl("td", { text: `${u.pct_of_supply}%`, cls: "web3coverage-num" });
+          tr.createEl("td", { text: u.pct_of_supply == null ? "" : `${u.pct_of_supply}%`, cls: "web3coverage-num" });
         });
       this.footer(box, data.page || "https://web3coverage.com/en/unlocks", "unlocks");
     } catch (e) {

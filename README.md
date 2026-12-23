@@ -12,9 +12,9 @@ BTC, ETH, SOL
 ```
 ````
 
-Leave the block empty to get the top 10 coins, or write `limit: 25`.
+Leave the block empty to get the top 10 coins, or write `limit: 25` (up to 100). Coins outside the top 100 are listed as not found.
 
-Latest headlines. Options are `limit` and `lang` (`en` or `ru`).
+Latest headlines. Options are `limit` (up to 30) and `lang` (`en` or `ru`).
 
 ````
 ```web3-news
@@ -22,7 +22,7 @@ limit: 5
 ```
 ````
 
-Token unlocks. Options are `days` and `limit`.
+Token unlocks, dates in UTC. Options are `days` (up to 60) and `limit` (up to 50). The largest unlocks of the period are picked first, then sorted by date.
 
 ````
 ```web3-unlocks
